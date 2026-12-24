@@ -57,9 +57,12 @@ a.btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 /* Filter */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 6px}
 .filters .lbl{font-weight:700;font-size:14px;margin-right:2px}
-.fbtn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.fbtn[aria-pressed="true"]{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.filters select{appearance:none;-webkit-appearance:none;min-height:44px;max-width:100%;
+  border:1px solid var(--line);background-color:var(--card);color:var(--ink);
+  border-radius:10px;padding:10px 40px 10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230e7c7b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+.filters select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .count{margin:0 0 14px;color:var(--muted);font-size:14px}
 
 /* Grid + cards */
@@ -168,14 +171,16 @@ dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto;
 </header>
 
 <main class="wrap" id="projects">
-  <div class="filters" role="group" aria-label="Filter projects by skill">
-    <span class="lbl">Filter by skill:</span>
-    <button class="fbtn" data-filter="all" aria-pressed="true">All projects</button>
-    <button class="fbtn" data-filter="powerbi" aria-pressed="false">Power BI</button>
-    <button class="fbtn" data-filter="sheets" aria-pressed="false">Excel / Sheets</button>
-    <button class="fbtn" data-filter="sql" aria-pressed="false">SQL</button>
-    <button class="fbtn" data-filter="python" aria-pressed="false">Python</button>
-    <button class="fbtn" data-filter="tableau" aria-pressed="false">Tableau</button>
+  <div class="filters">
+    <label class="lbl" for="skillFilter">Filter by skill:</label>
+    <select id="skillFilter" name="skillFilter">
+      <option value="all" selected>All skills</option>
+      <option value="powerbi">Power BI</option>
+      <option value="sheets">Excel / Sheets</option>
+      <option value="sql">SQL</option>
+      <option value="python">Python</option>
+      <option value="tableau">Tableau</option>
+    </select>
   </div>
   <p class="count" id="count" aria-live="polite">Showing 6 projects. Tap any screenshot to enlarge it.</p>
 
@@ -452,21 +457,19 @@ dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto;
 
   /* Skill filter */
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card[data-skills]"));
-  var buttons = Array.prototype.slice.call(document.querySelectorAll(".fbtn"));
+  var skillFilter = document.getElementById("skillFilter");
   var count = document.getElementById("count");
-  buttons.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var f = btn.getAttribute("data-filter");
-      buttons.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      var shown = 0;
-      cards.forEach(function(card){
-        var match = f === "all" || card.getAttribute("data-skills").split(" ").indexOf(f) !== -1;
-        card.hidden = !match;
-        if (match) shown++;
-      });
-      count.textContent = "Showing " + shown + (shown === 1 ? " project" : " projects") +
-        (f === "all" ? "" : " using " + btn.textContent) + ". Tap any screenshot to enlarge it.";
+  skillFilter.addEventListener("change", function(){
+    var f = skillFilter.value;
+    var label = skillFilter.options[skillFilter.selectedIndex].textContent;
+    var shown = 0;
+    cards.forEach(function(card){
+      var match = f === "all" || card.getAttribute("data-skills").split(" ").indexOf(f) !== -1;
+      card.hidden = !match;
+      if (match) shown++;
     });
+    count.textContent = "Showing " + shown + (shown === 1 ? " project" : " projects") +
+      (f === "all" ? "" : " using " + label) + ". Tap any screenshot to enlarge it.";
   });
 
   /* Flagship screenshot viewer: ordered, no wrap-around */
