@@ -35,11 +35,7 @@ a{color:var(--teal)}
 /* Header */
 header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff}
 .head-in{max-width:1180px;margin:0 auto;padding:34px 16px 26px}
-.avail{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;
-  font-size:13px;font-weight:600;letter-spacing:.02em}
-.avail .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none}
-h1{margin:14px 0 4px;font-size:clamp(28px,5.4vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+h1{margin:0 0 4px;font-size:clamp(28px,5.4vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
 .role{margin:0;font-size:clamp(16px,2.6vw,20px);color:#c9d6ec;font-weight:500}
 .role strong{color:#fff;font-weight:700}
 .head-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -69,11 +65,7 @@ a.btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
   box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
 .card[hidden]{display:none}
 .card-body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.kicker{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.badge{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
-  padding:4px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
-.badge.progress{background:var(--amber-soft);color:var(--amber)}
-.badge.live{background:var(--green-soft);color:var(--green)}
+.status{margin:0;font-size:14px;font-weight:600;color:var(--amber)}
 h2{margin:0;font-size:21px;line-height:1.2;font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
 .chip{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;font-weight:600;
@@ -112,7 +104,7 @@ figcaption{font-size:13px;color:var(--muted);padding:9px 18px 0;line-height:1.4}
   .flag-media{grid-template-columns:1.65fr 1fr;align-items:start}
   .flag-media .side{border-left:1px solid var(--line);height:100%}
 }
-.side{padding:14px 18px 6px}
+.side{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
 .side .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .side img.slice{max-height:340px;width:auto;margin:0 auto}
 .viz{padding:18px 18px 6px;background:linear-gradient(180deg,var(--chip),transparent)}
@@ -150,9 +142,8 @@ dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto;
 
 <header>
   <div class="head-in">
-    <span class="avail"><span class="dot" aria-hidden="true"></span>Immediately available, London</span>
     <h1>Mathias Worthington-Bourg</h1>
-    <p class="role"><strong>Data Analyst</strong></p>
+    <p class="role"><strong>Data Analyst</strong> &middot; London</p>
     <div class="head-links">
       <a class="btn primary" href="https://www.linkedin.com/in/mathias-wb" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/mathias-wb" target="_blank" rel="noopener">GitHub</a>
@@ -194,11 +185,10 @@ dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto;
           <figcaption id="flagCap">Year 10, Google Sheets export. Aggregates only.</figcaption>
         </figure>
         <div class="side">
-          <div class="kicker"><span class="badge">Flagship project</span><span class="badge live">Used school-wide</span></div>
-          <h2 style="margin-top:10px">Whole-school performance dashboard</h2>
+          <h2>Whole-school performance dashboard</h2>
           <div class="mini-stats" aria-label="Dashboard figures">
             <div class="mini"><b>Y10-13</b><span>4 year groups</span></div>
-            <div class="mini"><b>All</b><span>GCSE and A-Level departments</span></div>
+            <div class="mini"><b>All</b><span>all departments, GCSE and A-Level</span></div>
             <div class="mini"><b>~40</b><span>calculation columns</span></div>
           </div>
           <div class="chips">
@@ -256,7 +246,6 @@ dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto;
         <figcaption>Aggregates only.</figcaption>
       </figure>
       <div class="card-body">
-        <div class="kicker"><span class="badge">Statistics</span></div>
         <h2>Value-added and intervention tracking</h2>
         <div class="chips"><span class="chip">Value added</span><span class="chip">p = 0.05 testing</span><span class="chip">Risk flagging</span></div>
       </div>
@@ -287,7 +276,6 @@ dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto;
         <figcaption>Weekly hours vs contract quota; running buffer.</figcaption>
       </figure>
       <div class="card-body">
-        <div class="kicker"><span class="badge">Excel depth</span><span class="badge live">3 years in use</span></div>
         <h2>Timesheet and workload system</h2>
         <div class="mini-stats inline" aria-label="Timesheet figures">
           <div class="mini"><b>1,034.8</b><span>hours in the year</span></div>
@@ -323,7 +311,6 @@ dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto;
         <figcaption>Tableau Public story, overview.</figcaption>
       </figure>
       <div class="card-body">
-        <div class="kicker"><span class="badge">Tableau story</span></div>
         <h2>Customer churn analysis</h2>
         <div class="mini-stats inline" aria-label="Churn figures">
           <div class="mini"><b>6,687</b><span>customers</span></div>
@@ -378,7 +365,6 @@ dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto;
       <figcaption>Pipeline diagram (personal data, no screenshot).</figcaption>
       </figure>
       <div class="card-body">
-        <div class="kicker"><span class="badge">ETL pipeline</span><span class="badge live">Running daily</span></div>
         <h2>Homelab finance ETL pipeline</h2>
         <div class="mini-stats inline" aria-label="Pipeline figures">
           <div class="mini"><b>2</b><span>finance APIs</span></div>
@@ -413,8 +399,8 @@ dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto;
         <div class="mini"><b>2</b><span>sales platforms</span></div>
       </div>
       <div class="card-body">
-        <div class="kicker"><span class="badge">Commercial Excel</span><span class="badge progress">In progress</span></div>
         <h2>Mage Cards inventory system</h2>
+        <p class="status">In progress</p>
         <div class="chips"><span class="chip">Excel</span><span class="chip">XLOOKUP</span><span class="chip">Pricing logic</span><span class="chip">Inventory</span></div>
       </div>
       <details>
